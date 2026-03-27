@@ -1,0 +1,38 @@
+.inventory-grid {
+  display: grid;
+  min-width: auto; // important for scroll
+
+  grid-template-columns:
+    120px   /* Details */
+    120px   /* Auction Id */
+    // 120px   /* Line Number */
+    140px   /* Material No */
+    220px   /* Material Description */
+    140px   /* Start Date */
+    120px   /* Start Time */
+    140px   /* End Date */
+    120px   /* End Time */
+    200px   /* Buyer Note */
+    120px   /* Status */
+    
+}
+
+.inline-ellipsis {
+  display: inline-block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.delete-dialog-content {
+  padding: 20px;
+  text-align: center !important;
+}
+
+.delete-dialog-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+

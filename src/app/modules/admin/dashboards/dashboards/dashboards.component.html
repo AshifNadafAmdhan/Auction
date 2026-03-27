@@ -1,0 +1,400 @@
+<div class="dashboard-container">
+  <div class="dashboard-grid">
+
+    <!-- LEFT SIDE -->
+    <div class="left-panel">
+
+      <!-- TOP CARDS -->
+      <div class="top-cards-grid">
+        <mat-card class="dashboard-card stat-card">
+          <div class="card-header">
+            <span class="title">Active Auctions</span>
+            <button mat-icon-button>
+              <mat-icon>open_in_new</mat-icon>
+            </button>
+          </div>
+          <div class="big-value">7</div>
+          <div class="sub-info positive">
+            <mat-icon>arrow_upward</mat-icon>
+            <span>+4.2% vs Last Week</span>
+          </div>
+        </mat-card>
+
+        <mat-card class="dashboard-card profit-card">
+          <div class="card-header">
+            <span class="title">Total Profit Overview</span>
+            <button mat-icon-button [matMenuTriggerFor]="menu1">
+              <mat-icon>more_horiz</mat-icon>
+            </button>
+          </div>
+
+          <div class="profit-row">
+            <div class="profit-value">{{ profitOverview.value }}</div>
+            <div class="profit-badge">{{ profitOverview.badge }}</div>
+          </div>
+
+          <div class="sub-info positive">
+            <span>{{ profitOverview.subText }}</span>
+          </div>
+
+          <div class="legend legend-top">
+            <div class="legend-item">
+              <span class="dot green"></span>
+              <span>Total Last</span>
+            </div>
+            <div class="legend-item">
+              <span class="dot orange"></span>
+              <span>Total Revenue</span>
+            </div>
+          </div>
+        </mat-card>
+
+        <mat-card class="dashboard-card trend-card">
+          <div class="card-header">
+            <span class="title">Bid Trend</span>
+            <button mat-icon-button [matMenuTriggerFor]="menu2">
+              <mat-icon>more_horiz</mat-icon>
+            </button>
+          </div>
+
+          <div class="trend-wrapper">
+            <div class="y-axis">
+              <span>$108</span>
+              <span>$106</span>
+              <span>$98</span>
+              <span>$90</span>
+            </div>
+
+            <div class="chart-area">
+              <svg viewBox="0 0 300 180" class="trend-svg" preserveAspectRatio="none">
+                <path
+                  d="M10,20 C35,60 60,70 90,95 C120,110 140,112 165,120 C190,130 220,135 250,120"
+                  fill="none"
+                  stroke="#4f8df7"
+                  stroke-width="4"
+                  stroke-linecap="round">
+                </path>
+                <circle cx="248" cy="120" r="5" fill="#4f8df7"></circle>
+              </svg>
+
+              <div class="trend-bubble">
+                <div>Supplier B</div>
+                <strong>$102.30</strong>
+              </div>
+
+              <div class="x-axis">
+                <span>15m</span>
+                <span>10m</span>
+                <span>5m</span>
+                <span>Now</span>
+              </div>
+            </div>
+          </div>
+        </mat-card>
+
+        <mat-card
+          class="dashboard-card small-card"
+          *ngFor="let card of summaryCards.slice(1); trackBy: trackByIndex">
+          <div class="card-header">
+            <span class="title">{{ card.title }}</span>
+            <button mat-icon-button>
+              <mat-icon>{{ card.icon }}</mat-icon>
+            </button>
+          </div>
+
+          <div class="big-value">{{ card.value }}</div>
+
+          <div class="sub-info" [ngClass]="getTrendClass(card.trend)">
+            <mat-icon *ngIf="card.trend === 'up'">arrow_upward</mat-icon>
+            <mat-icon *ngIf="card.trend === 'down'">arrow_downward</mat-icon>
+            <span>{{ card.subText }}</span>
+          </div>
+        </mat-card>
+      </div>
+
+      <!-- CHARTS SECTION -->
+      <div class="charts-grid">
+        <mat-card class="dashboard-card donut-card">
+          <div class="card-header">
+            <span class="title large">Auction Events</span>
+          </div>
+
+          <div class="donut-section">
+            <div class="donut-legend">
+              <div class="donut-legend-item" *ngFor="let item of auctionEventsLegend">
+                <span class="legend-dot" [style.background]="item.color"></span>
+                <div class="donut-legend-text">
+                  <span class="legend-name">{{ item.label }}</span>
+                  <span class="legend-sub">{{ item.value }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="donut-chart-wrap">
+              <apx-chart
+                [series]="auctionEventsChart.series"
+                [chart]="auctionEventsChart.chart"
+                [labels]="auctionEventsChart.labels"
+                [colors]="auctionEventsChart.colors"
+                [legend]="auctionEventsChart.legend"
+                [stroke]="auctionEventsChart.stroke"
+                [dataLabels]="auctionEventsChart.dataLabels"
+                [plotOptions]="auctionEventsChart.plotOptions"
+                [tooltip]="auctionEventsChart.tooltip"
+                [responsive]="auctionEventsChart.responsive">
+              </apx-chart>
+
+              <div class="donut-center-text">
+                <span>Total Events</span>
+                <strong>995</strong>
+              </div>
+            </div>
+          </div>
+        </mat-card>
+
+        <mat-card class="dashboard-card donut-card">
+          <div class="card-header">
+            <span class="title large">Category Spend</span>
+          </div>
+
+          <div class="donut-section">
+            <div class="donut-legend">
+              <div class="donut-legend-item" *ngFor="let item of categorySpendLegend">
+                <span class="legend-dot" [style.background]="item.color"></span>
+                <div class="donut-legend-text">
+                  <span class="legend-name">{{ item.label }}</span>
+                  <span class="legend-sub">{{ item.value }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="donut-chart-wrap">
+              <apx-chart
+                [series]="categorySpendChart.series"
+                [chart]="categorySpendChart.chart"
+                [labels]="categorySpendChart.labels"
+                [colors]="categorySpendChart.colors"
+                [legend]="categorySpendChart.legend"
+                [stroke]="categorySpendChart.stroke"
+                [dataLabels]="categorySpendChart.dataLabels"
+                [plotOptions]="categorySpendChart.plotOptions"
+                [tooltip]="categorySpendChart.tooltip"
+                [responsive]="categorySpendChart.responsive">
+              </apx-chart>
+
+              <div class="donut-center-text">
+                <span>Total Spend</span>
+                <strong>$ 830K</strong>
+              </div>
+            </div>
+          </div>
+        </mat-card>
+      </div>
+
+      <!-- AUCTION PIPELINE -->
+      <mat-card class="dashboard-card table-card">
+        <div class="table-header">
+          <div class="table-title">Auction Pipeline</div>
+
+          <div class="table-filters">
+            <mat-form-field appearance="outline" class="search-field">
+              <mat-icon matPrefix>search</mat-icon>
+              <input
+                matInput
+                placeholder="Search"
+                [(ngModel)]="searchText">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="category-field">
+              <mat-select [(ngModel)]="selectedCategory">
+                <mat-option *ngFor="let category of categories" [value]="category">
+                  {{ category }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table mat-table [dataSource]="filteredPipelineData" class="pipeline-table">
+
+            <ng-container matColumnDef="select">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let row">
+                <mat-checkbox></mat-checkbox>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="supplier">
+              <th mat-header-cell *matHeaderCellDef>Supplier</th>
+              <td mat-cell *matCellDef="let row">{{ row.supplier }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="category">
+              <th mat-header-cell *matHeaderCellDef>Category</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="chip chip-category">{{ row.category }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="chip" [ngClass]="getStatusClass(row.status)">
+                  {{ row.status }}
+                </span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="timeLeft">
+              <th mat-header-cell *matHeaderCellDef>Time Left</th>
+              <td mat-cell *matCellDef="let row">{{ row.timeLeft }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="suppliers">
+              <th mat-header-cell *matHeaderCellDef>Suppliers</th>
+              <td mat-cell *matCellDef="let row">{{ row.suppliers }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="bids">
+              <th mat-header-cell *matHeaderCellDef>Bids</th>
+              <td mat-cell *matCellDef="let row">{{ row.bids }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="currentPrice">
+              <th mat-header-cell *matHeaderCellDef>Current Price</th>
+              <td mat-cell *matCellDef="let row" class="price-cell">
+                ${{ row.currentPrice | number:'1.2-2' }}
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="pipelineColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: pipelineColumns;"></tr>
+          </table>
+        </div>
+      </mat-card>
+
+      <!-- LEFT RECENT ACTIVITY -->
+      <!-- <mat-card class="dashboard-card activity-card">
+        <div class="card-header">
+          <span class="title large">Recent Activity</span>
+          <button mat-icon-button [matMenuTriggerFor]="menu3">
+            <mat-icon>more_horiz</mat-icon>
+          </button>
+        </div>
+
+        <div class="activity-list">
+          <div class="activity-row" *ngFor="let activity of recentActivitiesLeft; trackBy: trackByIndex">
+            <div class="activity-icon">
+              <mat-icon>{{ activity.icon }}</mat-icon>
+            </div>
+
+            <div class="activity-content">
+              <div class="activity-line">
+                <strong>{{ activity.supplier }}</strong>
+                <span>{{ activity.message }}</span>
+                <span *ngIf="activity.amount" class="amount">
+                  ${{ activity.amount | number:'1.2-2' }}
+                </span>
+                <span *ngIf="activity.auction" class="mini-chip">{{ activity.auction }}</span>
+              </div>
+            </div>
+
+            <div class="activity-time">{{ activity.timeAgo }}</div>
+          </div>
+        </div>
+      </mat-card> -->
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right-panel">
+
+      <mat-card class="dashboard-card metrics-card">
+        <div class="card-header">
+          <span class="title large">Participation Metrics</span>
+        </div>
+
+        <div class="metric-list">
+          <div class="metric-item" *ngFor="let item of participationMetrics; trackBy: trackByIndex">
+            <div class="metric-text">
+              <strong>{{ item.value }}</strong>
+              <span>{{ item.label }}</span>
+            </div>
+
+            <div *ngIf="item.bar" class="metric-bar">
+              <span [ngClass]="item.color"></span>
+            </div>
+          </div>
+        </div>
+      </mat-card>
+
+      <mat-card class="dashboard-card savings-card">
+        <div class="card-header">
+          <span class="title large">Savings Projection</span>
+          <button mat-icon-button [matMenuTriggerFor]="menu4">
+            <mat-icon>more_horiz</mat-icon>
+          </button>
+        </div>
+
+        <div class="savings-value">$300K</div>
+
+        <div class="bar-chart">
+          <div
+            class="bar"
+            *ngFor="let height of savingsBars; trackBy: trackByIndex"
+            [style.height.%]="height">
+          </div>
+        </div>
+      </mat-card>
+
+      <mat-card class="dashboard-card activity-card right-activity-card">
+        <div class="card-header">
+          <span class="title large">Recent Activity</span>
+          <div class="time-chip">
+            <mat-icon>schedule</mat-icon>
+            <span>Time Ago</span>
+          </div>
+        </div>
+
+        <div class="activity-list">
+          <div class="activity-row compact" *ngFor="let activity of recentActivitiesRight; trackBy: trackByIndex">
+            <div class="activity-icon small">
+              <mat-icon>{{ activity.icon }}</mat-icon>
+            </div>
+
+            <div class="activity-content">
+              <div class="activity-line">
+                <strong>{{ activity.supplier }}</strong>
+                <span>{{ activity.message }}</span>
+                <span *ngIf="activity.amount" class="amount">
+                  ${{ activity.amount | number:'1.2-2' }}
+                </span>
+              </div>
+            </div>
+
+            <div class="activity-time">{{ activity.timeAgo }}</div>
+          </div>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+</div>
+
+<mat-menu #menu1="matMenu">
+  <button mat-menu-item>View</button>
+  <button mat-menu-item>Edit</button>
+</mat-menu>
+
+<mat-menu #menu2="matMenu">
+  <button mat-menu-item>Refresh</button>
+  <button mat-menu-item>Export</button>
+</mat-menu>
+
+<mat-menu #menu3="matMenu">
+  <button mat-menu-item>View All</button>
+</mat-menu>
+
+<mat-menu #menu4="matMenu">
+  <button mat-menu-item>Monthly</button>
+  <button mat-menu-item>Quarterly</button>
+</mat-menu>

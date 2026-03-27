@@ -10,33 +10,40 @@ export const defaultNavigation: FuseNavigationItem[] = [
         icon    : 'heroicons_outline:home',
         children: [
             {
-                id   : 'dashboards.project',
-                title: 'Project',
+                id   : 'dashboards.dashboards',
+                title: 'Dashboards',
                 type : 'basic',
                 icon : 'heroicons_outline:clipboard-check',
-                link : '/dashboards/project'
+                link : '/dashboards/dashboards'
             },
-            {
-                id   : 'dashboards.analytics',
-                title: 'Analytics',
-                type : 'basic',
-                icon : 'heroicons_outline:chart-pie',
-                link : '/dashboards/analytics'
-            },
-            {
-                id   : 'dashboards.finance',
-                title: 'Finance',
-                type : 'basic',
-                icon : 'heroicons_outline:cash',
-                link : '/dashboards/finance'
-            },
-            {
-                id   : 'dashboards.crypto',
-                title: 'Crypto',
-                type : 'basic',
-                icon : 'heroicons_outline:currency-dollar',
-                link : '/dashboards/crypto'
-            }
+            // {
+            //     id   : 'dashboards.project',
+            //     title: 'Project',
+            //     type : 'basic',
+            //     icon : 'heroicons_outline:clipboard-check',
+            //     link : '/dashboards/project'
+            // },
+            // {
+            //     id   : 'dashboards.analytics',
+            //     title: 'Analytics',
+            //     type : 'basic',
+            //     icon : 'heroicons_outline:chart-pie',
+            //     link : '/dashboards/analytics'
+            // },
+            // {
+            //     id   : 'dashboards.finance',
+            //     title: 'Finance',
+            //     type : 'basic',
+            //     icon : 'heroicons_outline:cash',
+            //     link : '/dashboards/finance'
+            // },
+            // {
+            //     id   : 'dashboards.crypto',
+            //     title: 'Crypto',
+            //     type : 'basic',
+            //     icon : 'heroicons_outline:currency-dollar',
+            //     link : '/dashboards/crypto'
+            // }
         ]
     },
     {
@@ -46,13 +53,34 @@ export const defaultNavigation: FuseNavigationItem[] = [
         type    : 'group',
         icon    : 'heroicons_outline:home',
         children: [
-            {
-                id   : 'apps.academy',
-                title: 'Academy',
-                type : 'basic',
-                icon : 'heroicons_outline:academic-cap',
-                link : '/apps/academy'
+              {
+                id      : 'apps.auction',
+                title   : 'Auction',
+                type    : 'collapsable',
+                icon    : 'heroicons_outline:shopping-cart',
+                children: [
+                    {
+                        id   : 'apps.ecommerce.CreateAuction',
+                        title: 'Create Auction',
+                        type : 'basic',
+                        link : '/apps/auction/CreateAuction'
+                    },
+                    {
+                        id   : 'apps.ecommerce.PublishAuction',
+                        title: 'Publish Auction',
+                        type : 'basic',
+                        link : '/apps/auction/PublishAuction'
+                    }
+                ]
             },
+            // {
+            //     id   : 'apps.academy',
+            //     title: 'Academy',
+            //     type : 'basic',
+            //     icon : 'heroicons_outline:academic-cap',
+            //     link : '/apps/academy'
+            // },
+           
             {
                 id      : 'apps.calendar',
                 title   : 'Calendar',
@@ -89,6 +117,9 @@ export const defaultNavigation: FuseNavigationItem[] = [
                     }
                 ]
             },
+
+           
+
             {
                 id   : 'apps.file-manager',
                 title: 'File Manager',

@@ -9,6 +9,12 @@
     @apply bg-black bg-opacity-60 sm:bg-transparent #{'!important'};
 }
 
+
+// .border-green-500 {
+//     border-color: green !important; 
+//     border-width: 3px;/* Change to your desired green color */
+// }
+
 /* ----------------------------------------------------------------------------------------------------- */
 /*  @ Angular Material helpers & overrides
 /* ----------------------------------------------------------------------------------------------------- */
@@ -30,7 +36,8 @@
 
         &.mat-expanded,
         &:hover {
-            @apply shadow-lg #{'!important'};
+           @apply shadow-lg  #{'!important'};
+            
         }
 
         &:not(.mat-expanded) {
@@ -42,7 +49,8 @@
                     &.cdk-keyboard-focused,
                     &.cdk-program-focused,
                     &:hover {
-                        background: transparent !important;
+                       background-color: blue;
+                       // background: transparent !important;
                     }
                 }
             }
@@ -434,7 +442,21 @@
 
             /* Border color */
             .mat-form-field-flex {
-                @apply border-warn dark:border-warn #{'!important'};
+                @apply border-warn #{'!important'};
+                border-width: 3px;
+            }
+        }
+    }
+
+    &.mat-form-field-Sucess {
+
+        .mat-form-field-wrapper {
+
+            /* Border color */
+            .mat-form-field-flex {
+                // @apply border-green-500 #{'!important'}; /* Change to your desired green color utility */
+                border-color: green !important; 
+                border-width: 3px;
             }
         }
     }
@@ -446,7 +468,7 @@
 
             /* Background color */
             .mat-form-field-flex {
-                @apply bg-card dark:bg-card #{'!important'};
+                @apply bg-card #{'!important'};
             }
         }
     }
@@ -458,7 +480,7 @@
 
             /* Border color */
             .mat-form-field-flex {
-                @apply border-primary dark:border-primary #{'!important'};
+                @apply border-primary #{'!important'};
             }
         }
     }

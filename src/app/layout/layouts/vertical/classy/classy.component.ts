@@ -19,6 +19,9 @@ export class ClassyLayoutComponent implements OnInit, OnDestroy
     isScreenSmall: boolean;
     navigation: Navigation;
     user: User;
+    loginInfo: any;
+       userlogin: any;
+    LoginUSerDataRoleName: any;
     private _unsubscribeAll: Subject<any> = new Subject<any>();
 
     /**
@@ -56,6 +59,13 @@ export class ClassyLayoutComponent implements OnInit, OnDestroy
      */
     ngOnInit(): void
     {
+
+
+         this.loginInfo = JSON.parse(localStorage.getItem('loginDetail') as any);
+           this.userlogin =
+            (this.loginInfo.FirstName || '') +
+            (this.loginInfo.LastName ? ' ' + this.loginInfo.LastName : '');
+        this.LoginUSerDataRoleName = this.loginInfo?.Lst_RoleData1[0].RoleName;
         // Subscribe to navigation data
         this._navigationService.navigation$
             .pipe(takeUntil(this._unsubscribeAll))

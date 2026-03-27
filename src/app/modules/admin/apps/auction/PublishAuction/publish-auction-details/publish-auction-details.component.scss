@@ -1,0 +1,46 @@
+mat-form-field {
+  font-size: 14px;
+  width: 100%;
+}
+
+
+/* Border */
+.mat-form-field-appearance-outline .mat-form-field-outline {
+  color: rgb(255, 255, 255);
+  /* background-color: white; */
+}
+/* Font color */
+input.mat-input-element {
+  color: rgb(0, 0, 0);
+}
+textarea.mat-input-element {
+  color: rgb(0, 0, 0);
+}
+
+
+
+.success-snackbar {
+  background: #e8f5e9 !important;   /* light green bg */
+  color: #2e7d32 !important;        /* dark green text */
+  border-left: 5px solid #4caf50;   /* left green border */
+  font-weight: 500;
+  border-radius: 8px;
+}
+
+/* ✅ WARNING */
+.warning-snackbar {
+  background: #fff3e0 !important;     /* light orange */
+  color: #e65100 !important;          /* dark orange text */
+  border-left: 5px solid #ff9800;     /* orange border */
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* ✅ ERROR */
+.error-snackbar {
+  background: #fdecea !important;     /* light red */
+  color: #c62828 !important;          /* dark red text */
+  border-left: 5px solid #f44336;     /* red border */
+  border-radius: 8px;
+  font-weight: 500;
+}
